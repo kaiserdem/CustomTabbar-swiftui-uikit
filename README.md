@@ -6,13 +6,15 @@ Routing is **type-safe** (an enum with associated values), the navigation state 
 
 ## Demo
 
-> _Screenshots / GIF coming soon._
->
-> <!-- Replace with recordings, e.g.:
-> | Push inside a tab | Deep link into another tab | Back swipe sync |
-> |---|---|---|
-> | ![](docs/push.gif) | ![](docs/deep-link.gif) | ![](docs/back-swipe.gif) |
-> -->
+<p align="center">
+  <img src="docs/screenshots/navigation-tour.gif" width="300" alt="Push, deep link into another tab, centre tab and back swipe">
+</p>
+
+| Main (root) | Pushed details | Deep link into Lobby | Centre Menu tab |
+|---|---|---|---|
+| <img src="docs/screenshots/01-main.png" width="200"> | <img src="docs/screenshots/02-details.png" width="200"> | <img src="docs/screenshots/03-deep-link.png" width="200"> | <img src="docs/screenshots/04-menu.png" width="200"> |
+
+The GIF shows: push inside a tab → deep link to *Lobby → Lobby details* → back → centre tab → deep link to *Profile details* → **interactive back swipe** → back to *Main*, which still shows the details screen it had (each tab keeps its own stack). The app uses a dark theme only.
 
 ## The problem
 
@@ -96,6 +98,8 @@ CustomTab/
 ├── TabBar/         CustomTabController, CustomTabBarView
 └── Screens/        Demo screens (Main, Lobby, Menu, Bonuses, Profile)
 CustomTabTests/     Swift Testing suite for TabRouter and ScreenRoute
+CustomTabUITests/   XCUITest smoke test of the full navigation flow
+docs/screenshots/   README screenshots and GIF
 ```
 
 The screens are deliberately simple: they only exist to trigger navigation scenarios.
@@ -122,6 +126,12 @@ The tests use **Swift Testing** and a `FakeTabNavigator` that records every comm
 - deep links via `selectTab(_:setStack:)`, and `replaceTop`;
 - syncing from UIKit (back swipe) without calling back into UIKit;
 - `reservesTabBarSpace`, and that the router holds its navigator weakly.
+
+A UI test (`NavigationFlowUITests`) drives the real app through the custom tab bar: push, deep link, back button, centre tab, interactive back swipe, and checks that each tab keeps its own stack. The README media are produced by the same test:
+
+```bash
+TEST_RUNNER_SCREENSHOT_DIR="$PWD/docs/screenshots" xcodebuild test -project CustomTab.xcodeproj -scheme CustomTab -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:CustomTabUITests
+```
 
 ## Requirements
 
