@@ -19,11 +19,11 @@ struct MenuRootView: View {
                 .bold()
 
             Button("Profile details") {
-                router.selectTab(.profile, setStack: [.profileRoot, .profileDetails], animated: true)
+                router.selectTab(.profile, setStack: [.profile(.root), .profile(.details)], animated: true)
             }
 
             Button("Bonuses: details") {
-                router.selectTab(.bonuses, setStack: [.bonusesRoot, .bonusesDetails], animated: true)
+                router.selectTab(.bonuses, setStack: [.bonuses(.root), .bonuses(.details(bonusID: "welcome"))], animated: true)
             }
         }
         .padding()

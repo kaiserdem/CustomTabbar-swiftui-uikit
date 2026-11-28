@@ -19,12 +19,12 @@ struct MainRootView: View {
                 .bold()
 
             Button("Screen details") {
-                router.push(.mainDetails, animated: true)
+                router.push(.main(.details(itemID: 1)), animated: true)
             }
             .buttonStyle(.bordered)
 
             Button("Profile details") {
-                router.selectTab(.profile, setStack: [.profileRoot, .profileDetails], animated: true)
+                router.selectTab(.profile, setStack: [.profile(.root), .profile(.details)], animated: true)
             }
             .buttonStyle(.bordered)
             

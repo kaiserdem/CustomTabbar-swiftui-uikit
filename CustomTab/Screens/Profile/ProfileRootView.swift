@@ -19,11 +19,11 @@ struct ProfileRootView: View {
                 .bold()
 
             Button("Profile details") {
-                router.push(.profileDetails, animated: true)
+                router.push(.profile(.details), animated: true)
             }
 
             Button("Main: show details") {
-                router.selectTab(.main, setStack: [.mainRoot, .mainDetails], animated: true)
+                router.selectTab(.main, setStack: [.main(.root), .main(.details(itemID: 42))], animated: true)
             }
         }
         .padding()

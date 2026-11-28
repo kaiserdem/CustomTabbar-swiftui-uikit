@@ -19,11 +19,11 @@ struct LobbyRootView: View {
                 .bold()
 
             Button("Lobby details") {
-                router.push(.lobbyDetails, animated: true)
+                router.push(.lobby(.details), animated: true)
             }
 
             Button("Bonuses: show details") {
-                router.selectTab(.bonuses, setStack: [.bonusesRoot, .bonusesDetails], animated: true)
+                router.selectTab(.bonuses, setStack: [.bonuses(.root), .bonuses(.details(bonusID: "welcome"))], animated: true)
             }
         }
         .padding()

@@ -19,7 +19,7 @@ struct ProfileDetailsView: View {
                 .bold()
 
             Button("Open menu") {
-                router.selectTab(.menu, setStack: [.menuRoot], animated: true)
+                router.selectTab(.menu, setStack: [.menu(.root)], animated: true)
             }
         }
         .padding()

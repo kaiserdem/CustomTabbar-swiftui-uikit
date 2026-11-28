@@ -19,7 +19,7 @@ struct LobbyDetailsView: View {
                 .bold()
 
             Button("Main: show details") {
-                router.selectTab(.main, setStack: [.mainRoot, .mainDetails], animated: true)
+                router.selectTab(.main, setStack: [.main(.root), .main(.details(itemID: 42))], animated: true)
             }
         }
         .padding()

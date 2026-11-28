@@ -92,8 +92,8 @@ final class CustomTabController: UIViewController, TabNavigator {
         }
     }
 
-    private func makeHostingController(for screen: ScreenRoute) -> UIViewController {
-        let root = ScreenHostView(screen: screen, router: router)
+    private func makeHostingController(for route: ScreenRoute) -> UIViewController {
+        let root = ScreenHostView(route: route, router: router)
         let vc = ScreenHostingController(rootView: root)
         vc.view.backgroundColor = .clear
         return vc
@@ -125,9 +125,9 @@ final class CustomTabController: UIViewController, TabNavigator {
         }
     }
 
-    func push(_ screen: ScreenRoute, on tab: TabIdentifier, animated: Bool) {
+    func push(_ route: ScreenRoute, on tab: TabIdentifier, animated: Bool) {
         guard let nav = navControllers[tab] else { return }
-        let vc = makeHostingController(for: screen)
+        let vc = makeHostingController(for: route)
         nav.pushViewController(vc, animated: animated)
 
         if tab == currentTab {
@@ -232,12 +232,12 @@ private final class ScreenHostingController: UIHostingController<ScreenHostView>
 
 
 private struct ScreenHostView: View {
-    let screen: ScreenRoute
+    let route: ScreenRoute
     let router: TabRouter
 
     var body: some View {
         RouteViewFactory
-            .makeView(for: screen)
+            .makeView(for: route)
             .environment(router)
     }
 }
@@ -253,7 +253,7 @@ extension CustomTabController: UINavigationControllerDelegate {
 
         
         let stack: [ScreenRoute] = navigationController.viewControllers.compactMap { vc in
-            (vc as? ScreenHostingController)?.rootView.screen
+            (vc as? ScreenHostingController)?.rootView.route
         }
 
         router.syncStackFromNavigator(stack, for: tab)

@@ -19,11 +19,11 @@ struct BonusesRootView: View {
                 .bold()
 
             Button("Bonuses details") {
-                router.push(.bonusesDetails, animated: true)
+                router.push(.bonuses(.details(bonusID: "weekly")), animated: true)
             }
 
             Button("Go to main") {
-                router.selectTab(.main, setStack: [.mainRoot], animated: true)
+                router.selectTab(.main, setStack: [.main(.root)], animated: true)
             }
         }
         .padding()
