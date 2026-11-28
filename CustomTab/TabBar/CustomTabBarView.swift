@@ -43,7 +43,9 @@ final class CustomTabBarView: UIView {
     private var titleLabelsByTab: [TabIdentifier: UILabel] = [:]
     private var centerCircleByTab: [TabIdentifier: UIView] = [:]
 
-    private var pendingMenuHighlight: DispatchWorkItem?
+    /// Delayed "indicator fades out → Menu title lights up" sequence. Kept as a
+    /// task so a quick switch to another tab cancels *both* steps.
+    private var pendingMenuHighlight: Task<Void, Never>?
 
     private var centerIconRotation: CGFloat = 0
     private var centerIconScale: CGFloat = 1.0
@@ -53,6 +55,9 @@ final class CustomTabBarView: UIView {
     private let centerIconScaleDuration: TimeInterval = 0.18
 
     private let centerCircleExtraDown: CGFloat = 0
+    private let selectedColor = UIColor.systemOrange
+    private let unselectedColor = UIColor(white: 0.55, alpha: 1.0)
+    private let indicatorFadeDuration: TimeInterval = 0.12
     private let tabBarBackgroundAlpha: CGFloat = 0.78
 
     private var notchXLeft: CGFloat = 0
@@ -107,6 +112,8 @@ final class CustomTabBarView: UIView {
             tap.backgroundColor = .clear
             tap.addTarget(self, action: #selector(didTap(_:)), for: .touchUpInside)
             tap.tag = item.tab.rawValue
+            tap.accessibilityLabel = item.title
+            tap.accessibilityTraits = .button
             addSubview(tap)
             tapButtonsByTab[item.tab] = tap
 
@@ -120,6 +127,8 @@ final class CustomTabBarView: UIView {
             label.text = item.title
             label.textAlignment = .center
             label.font = .systemFont(ofSize: 11, weight: .semibold)
+            // The tap button already carries the title for VoiceOver.
+            label.isAccessibilityElement = false
             addSubview(label)
             titleLabelsByTab[item.tab] = label
 
@@ -307,9 +316,6 @@ final class CustomTabBarView: UIView {
         selectedTab = tab
 
         
-        let selectedColor = UIColor.systemOrange
-        let unselectedColor = UIColor(white: 0.55, alpha: 1.0)
-
         
         pendingMenuHighlight?.cancel()
         pendingMenuHighlight = nil
@@ -324,13 +330,14 @@ final class CustomTabBarView: UIView {
             if item.isCenter {
                 iconColor = .black
                 
-                titleColor = isSelected ? unselectedColor : unselectedColor
+                titleColor = unselectedColor
             } else {
                 iconColor = isSelected ? selectedColor : unselectedColor
                 titleColor = isSelected ? selectedColor : unselectedColor
             }
 
             iconViewsByTab[t]?.tintColor = iconColor
+            tapButtonsByTab[t]?.accessibilityTraits = isSelected ? [.button, .selected] : .button
             titleLabelsByTab[t]?.textColor = titleColor
         }
 
@@ -380,18 +387,16 @@ final class CustomTabBarView: UIView {
                 )
 
                 
-                let work = DispatchWorkItem { [weak self] in
-                    guard let self else { return }
-                    self.setIndicatorHidden(true, animated: true)
-
-                    
-                    let fadeDuration: TimeInterval = 0.12
-                    DispatchQueue.main.asyncAfter(deadline: .now() + fadeDuration) { [weak self] in
+                pendingMenuHighlight = Task { [weak self, indicatorMoveDuration, indicatorFadeDuration] in
+                    do {
+                        try await Task.sleep(for: .seconds(indicatorMoveDuration))
+                        self?.setIndicatorHidden(true, animated: true)
+                        try await Task.sleep(for: .seconds(indicatorFadeDuration))
                         self?.setMenuTitleHighlighted(true, animated: true)
+                    } catch {
+                        // Cancelled by a newer selection: leave the bar as it is.
                     }
                 }
-                pendingMenuHighlight = work
-                DispatchQueue.main.asyncAfter(deadline: .now() + indicatorMoveDuration, execute: work)
                 self.applyCenterGlow(active: true, animated: true)
             } else {
                 setIndicatorHidden(true, animated: false)
@@ -450,7 +455,7 @@ final class CustomTabBarView: UIView {
         }
 
         let anim = CABasicAnimation(keyPath: "opacity")
-        anim.duration = 0.12
+        anim.duration = indicatorFadeDuration
         anim.fromValue = indicatorSegmentsContainer.presentation()?.opacity ?? indicatorSegmentsContainer.opacity
         anim.toValue = targetOpacity
         anim.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
@@ -465,12 +470,12 @@ final class CustomTabBarView: UIView {
 
     private func setMenuTitleHighlighted(_ highlighted: Bool, animated: Bool) {
         guard let label = titleLabelsByTab[.menu] else { return }
-        let target = highlighted ? UIColor.systemOrange : UIColor(white: 0.55, alpha: 1.0)
+        let target = highlighted ? selectedColor : unselectedColor
         if !animated {
             label.textColor = target
             return
         }
-        UIView.transition(with: label, duration: 0.12, options: [.transitionCrossDissolve, .allowUserInteraction]) {
+        UIView.transition(with: label, duration: indicatorFadeDuration, options: [.transitionCrossDissolve, .allowUserInteraction]) {
             label.textColor = target
         }
     }
