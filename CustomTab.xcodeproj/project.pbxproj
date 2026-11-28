@@ -14,11 +14,19 @@
 			remoteGlobalIDString = 0595C8FE2F90E58A00A78244;
 			remoteInfo = CustomTab;
 		};
+		0595CB072F90E58A00A78244 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0595C8F72F90E58A00A78244 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0595C8FE2F90E58A00A78244;
+			remoteInfo = CustomTab;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0595C8FF2F90E58A00A78244 /* CustomTab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CustomTab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0595CA012F90E58A00A78244 /* CustomTabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CustomTabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0595CB012F90E58A00A78244 /* CustomTabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CustomTabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -30,6 +38,11 @@
 		0595CA022F90E58A00A78244 /* CustomTabTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CustomTabTests;
+			sourceTree = "<group>";
+		};
+		0595CB022F90E58A00A78244 /* CustomTabUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CustomTabUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -49,6 +62,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0595CB052F90E58A00A78244 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -57,6 +77,7 @@
 			children = (
 				0595C9012F90E58A00A78244 /* CustomTab */,
 				0595CA022F90E58A00A78244 /* CustomTabTests */,
+				0595CB022F90E58A00A78244 /* CustomTabUITests */,
 				0595C9002F90E58A00A78244 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,6 +87,7 @@
 			children = (
 				0595C8FF2F90E58A00A78244 /* CustomTab.app */,
 				0595CA012F90E58A00A78244 /* CustomTabTests.xctest */,
+				0595CB012F90E58A00A78244 /* CustomTabUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -118,6 +140,29 @@
 			productReference = 0595CA012F90E58A00A78244 /* CustomTabTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		0595CB032F90E58A00A78244 /* CustomTabUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0595CB092F90E58A00A78244 /* Build configuration list for PBXNativeTarget "CustomTabUITests" */;
+			buildPhases = (
+				0595CB042F90E58A00A78244 /* Sources */,
+				0595CB052F90E58A00A78244 /* Frameworks */,
+				0595CB062F90E58A00A78244 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0595CB082F90E58A00A78244 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0595CB022F90E58A00A78244 /* CustomTabUITests */,
+			);
+			name = CustomTabUITests;
+			packageProductDependencies = (
+			);
+			productName = CustomTabUITests;
+			productReference = 0595CB012F90E58A00A78244 /* CustomTabUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -132,6 +177,10 @@
 						CreatedOnToolsVersion = 26.1.1;
 					};
 					0595CA032F90E58A00A78244 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 0595C8FE2F90E58A00A78244;
+					};
+					0595CB032F90E58A00A78244 = {
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 0595C8FE2F90E58A00A78244;
 					};
@@ -153,6 +202,7 @@
 			targets = (
 				0595C8FE2F90E58A00A78244 /* CustomTab */,
 				0595CA032F90E58A00A78244 /* CustomTabTests */,
+				0595CB032F90E58A00A78244 /* CustomTabUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -166,6 +216,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0595CA062F90E58A00A78244 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0595CB062F90E58A00A78244 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +246,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0595CB042F90E58A00A78244 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -196,6 +260,11 @@
 			isa = PBXTargetDependency;
 			target = 0595C8FE2F90E58A00A78244 /* CustomTab */;
 			targetProxy = 0595CA072F90E58A00A78244 /* PBXContainerItemProxy */;
+		};
+		0595CB082F90E58A00A78244 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0595C8FE2F90E58A00A78244 /* CustomTab */;
+			targetProxy = 0595CB072F90E58A00A78244 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -439,6 +508,48 @@
 			};
 			name = Release;
 		};
+		0595CB0A2F90E58A00A78244 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q2TWT4N9WP;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kaiserdem.CustomTabUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CustomTab;
+			};
+			name = Debug;
+		};
+		0595CB0B2F90E58A00A78244 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q2TWT4N9WP;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kaiserdem.CustomTabUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CustomTab;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -465,6 +576,15 @@
 			buildConfigurations = (
 				0595CA0A2F90E58A00A78244 /* Debug */,
 				0595CA0B2F90E58A00A78244 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0595CB092F90E58A00A78244 /* Build configuration list for PBXNativeTarget "CustomTabUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0595CB0A2F90E58A00A78244 /* Debug */,
+				0595CB0B2F90E58A00A78244 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

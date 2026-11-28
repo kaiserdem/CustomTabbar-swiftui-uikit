@@ -41,6 +41,17 @@
                ReferencedContainer = "container:CustomTab.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0595CB032F90E58A00A78244"
+               BuildableName = "CustomTabUITests.xctest"
+               BlueprintName = "CustomTabUITests"
+               ReferencedContainer = "container:CustomTab.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
