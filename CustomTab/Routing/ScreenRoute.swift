@@ -13,7 +13,7 @@ import Foundation
 /// belongs to and the compiler checks both the destination and its parameters.
 /// Adding a screen means adding a case; `RouteViewFactory` then fails to compile
 /// until the new case is mapped to a view.
-enum ScreenRoute: Hashable, Sendable {
+nonisolated enum ScreenRoute: Hashable, Sendable {
     case main(MainRoute)
     case lobby(LobbyRoute)
     case menu(MenuRoute)
@@ -37,31 +37,31 @@ enum ScreenRoute: Hashable, Sendable {
     }
 }
 
-enum MainRoute: Hashable, Sendable {
+nonisolated enum MainRoute: Hashable, Sendable {
     case root
     case details(itemID: Int)
 }
 
-enum LobbyRoute: Hashable, Sendable {
+nonisolated enum LobbyRoute: Hashable, Sendable {
     case root
     case details
 }
 
-enum MenuRoute: Hashable, Sendable {
+nonisolated enum MenuRoute: Hashable, Sendable {
     case root
 }
 
-enum BonusesRoute: Hashable, Sendable {
+nonisolated enum BonusesRoute: Hashable, Sendable {
     case root
     case details(bonusID: String)
 }
 
-enum ProfileRoute: Hashable, Sendable {
+nonisolated enum ProfileRoute: Hashable, Sendable {
     case root
     case details
 }
 
-extension TabIdentifier {
+nonisolated extension TabIdentifier {
     /// The screen every stack of this tab starts with.
     var rootRoute: ScreenRoute {
         switch self {
