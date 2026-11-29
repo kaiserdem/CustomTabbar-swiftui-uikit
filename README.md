@@ -105,7 +105,7 @@ docs/screenshots/   README screenshots and GIF
 
 The screens are deliberately simple: they only exist to trigger navigation scenarios.
 
-The project depends on CustomTabKit through Swift Package Manager.
+The project depends on CustomTabKit through Swift Package Manager (`https://github.com/kaiserdem/CustomTabKit`, up to next major from `0.1.0`). Xcode fetches it on first open.
 
 ## Running the app
 

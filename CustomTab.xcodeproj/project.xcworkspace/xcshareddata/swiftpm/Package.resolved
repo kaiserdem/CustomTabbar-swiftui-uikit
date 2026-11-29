@@ -1,0 +1,15 @@
+{
+  "originHash" : "9385f1e4d63c6e92cff5150bd9913bd47232f3c39808942390c66b9c4c69c9c8",
+  "pins" : [
+    {
+      "identity" : "customtabkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaiserdem/CustomTabKit",
+      "state" : {
+        "revision" : "bb5c821ff648e58318176fdc181b3e79a420655e",
+        "version" : "0.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
