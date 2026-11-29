@@ -4,6 +4,8 @@ A small iOS sample that combines a **custom UIKit tab bar** with **SwiftUI scree
 
 Routing is **type-safe** (an enum with associated values), the navigation state lives in a `@MainActor @Observable` router, and that router is **covered by unit tests**.
 
+The tab bar, the container and the router live in a reusable Swift package, **[CustomTabKit](https://github.com/kaiserdem/CustomTabKit)**. This repository is the demo app built on top of it.
+
 ## Demo
 
 <p align="center">
@@ -34,14 +36,14 @@ SwiftUI screens ──(router.push / selectTab)──▶ TabRouter ──(TabNav
       └──────────── RouteViewFactory ◀── UIHostingController per route ◀──────────┘
 ```
 
-| Type | Role |
-|---|---|
-| `ScreenRoute` | A screen as **data**: an enum with one case per tab, each wrapping a per-tab route enum. |
-| `TabRouter` | `@MainActor @Observable` source of truth: selected tab + one stack per tab. |
-| `TabNavigator` | Protocol for the UIKit side. Lets the router be tested without UIKit. |
-| `CustomTabController` | UIKit container: one `UINavigationController` per tab, custom tab bar on top. |
-| `RouteViewFactory` | Exhaustive `switch` from `ScreenRoute` to a SwiftUI view (no `AnyView`). |
-| `CustomTabBarView` | The custom tab bar: notch shape, centre button, indicator that follows the notch curve. |
+| Type | Where | Role |
+|---|---|---|
+| `ScreenRoute` | app | A screen as **data**: an enum with one case per tab, each wrapping a per-tab route enum. Conforms to `TabRoute`. |
+| `RouteViewFactory` | app | Exhaustive `switch` from `ScreenRoute` to a SwiftUI view (no `AnyView`). |
+| `TabRouter<Route>` | CustomTabKit | `@MainActor @Observable` source of truth: selected tab + one stack per tab. Used here as `AppRouter`. |
+| `TabNavigator` | CustomTabKit | Protocol for the UIKit side. Lets the router be tested without UIKit. |
+| `CustomTabView` / `CustomTabController` | CustomTabKit | UIKit container: one `UINavigationController` per tab, custom tab bar on top. |
+| `CustomTabBarView` | CustomTabKit | The custom tab bar: notch shape, centre button, indicator that follows the notch curve. |
 
 ### Type-safe routes
 
@@ -83,7 +85,7 @@ router.pop()
 router.replaceTop(with: .main(.details(itemID: 7)))
 ```
 
-1. A SwiftUI screen reads the router from the environment (`@Environment(TabRouter.self)`) and calls one of the methods above.
+1. A SwiftUI screen reads the router from the environment (`@Environment(AppRouter.self)`) and calls one of the methods above.
 2. `TabRouter` updates its state and **normalises** the stack: routes of other tabs are dropped and the tab's root route is always first.
 3. The router sends the change to its `TabNavigator` (`CustomTabController`), which calls `setViewControllers`, `pushViewController` or `popViewController` on that tab's `UINavigationController`. Each route is hosted in its own `UIHostingController`.
 4. When UIKit changes a stack on its own (back button, back swipe), `UINavigationControllerDelegate.navigationController(_:didShow:animated:)` reads the routes back from the hosting controllers and calls `router.syncStackFromNavigator(_:for:)`, so the router never drifts from what's on screen.
@@ -93,16 +95,17 @@ router.replaceTop(with: .main(.details(itemID: 7)))
 
 ```
 CustomTab/
-├── App/            App entry point, SwiftUI → UIKit bridge
-├── Routing/        ScreenRoute, TabIdentifier, TabRouter, RouteViewFactory
-├── TabBar/         CustomTabController, CustomTabBarView
+├── App/            App entry point, CustomTabView with the tab bar items
+├── Routing/        ScreenRoute, TabIdentifier, RouteViewFactory
 └── Screens/        Demo screens (Main, Lobby, Menu, Bonuses, Profile)
-CustomTabTests/     Swift Testing suite for TabRouter and ScreenRoute
+CustomTabTests/     Swift Testing tests for the app's routes
 CustomTabUITests/   XCUITest smoke test of the full navigation flow
 docs/screenshots/   README screenshots and GIF
 ```
 
 The screens are deliberately simple: they only exist to trigger navigation scenarios.
+
+The project depends on CustomTabKit through Swift Package Manager.
 
 ## Running the app
 
@@ -118,7 +121,7 @@ In Xcode: `⌘U`. From the command line (pick any installed iPhone simulator):
 xcodebuild test -project CustomTab.xcodeproj -scheme CustomTab -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-The tests use **Swift Testing** and a `FakeTabNavigator` that records every command the router sends to UIKit. They cover:
+Router tests live in the [CustomTabKit](https://github.com/kaiserdem/CustomTabKit) package (`swift test` there). They use **Swift Testing** and a fake `TabNavigator` that records every command the router sends to UIKit, and cover:
 
 - push inside a tab and push of another tab's route (tab switch + `[root, route]` stack);
 - pop, including "never pop the root" and "only the selected tab";
@@ -137,7 +140,7 @@ TEST_RUNNER_SCREENSHOT_DIR="$PWD/docs/screenshots" xcodebuild test -project Cust
 
 - **iOS 17.0+** (Observation `@Observable`, `@Environment` with an observable type)
 - **Xcode 16+** (the project uses synchronized folders and Swift Testing); developed with Xcode 26
-- Swift 5 language mode with MainActor default isolation and approachable concurrency
+- Swift 5 language mode with MainActor default isolation and approachable concurrency (CustomTabKit itself builds in Swift 6 mode)
 
 ## Tech
 
