@@ -5,10 +5,11 @@
 //  Created by Yaroslav Holinskiy on 16/04/2026.
 //
 
+import CustomTabKit
 import SwiftUI
 
 struct MenuRootView: View {
-    @Environment(TabRouter.self) private var router
+    @Environment(AppRouter.self) private var router
 
     private let screenBackground = Color(red: 0.14, green: 0.07, blue: 0.20)
 

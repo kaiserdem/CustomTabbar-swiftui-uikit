@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0595CC012F90E58A00A78244 /* CustomTabKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0595CC022F90E58A00A78244 /* CustomTabKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0595CA072F90E58A00A78244 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0595CC012F90E58A00A78244 /* CustomTabKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = CustomTab;
 			packageProductDependencies = (
+				0595CC022F90E58A00A78244 /* CustomTabKit */,
 			);
 			productName = CustomTab;
 			productReference = 0595C8FF2F90E58A00A78244 /* CustomTab.app */;
@@ -195,6 +201,9 @@
 			);
 			mainGroup = 0595C8F62F90E58A00A78244;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0595CC032F90E58A00A78244 /* XCLocalSwiftPackageReference "../CustomTabKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0595C9002F90E58A00A78244 /* Products */;
 			projectDirPath = "";
@@ -590,6 +599,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0595CC032F90E58A00A78244 /* XCLocalSwiftPackageReference "../CustomTabKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CustomTabKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0595CC022F90E58A00A78244 /* CustomTabKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CustomTabKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0595C8F72F90E58A00A78244 /* Project object */;
 }

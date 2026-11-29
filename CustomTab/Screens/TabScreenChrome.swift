@@ -5,23 +5,13 @@
 //  Created by Yaroslav Holinskiy on 16/04/2026.
 //
 
+import CustomTabKit
 import SwiftUI
 
-
-enum TabScreenMetrics {
-    static let tabBarViewHeight: CGFloat = 82
-    
-    static let tabBarBottomOffset: CGFloat = 15
-    
-    static var contentBottomInset: CGFloat { tabBarViewHeight + tabBarBottomOffset }
-}
-
-
+/// Shared look of every demo screen: a full-bleed background, space kept for the
+/// custom tab bar on root screens, and a dark appearance.
 struct TabScreenChrome: ViewModifier {
-    @Environment(TabRouter.self) private var router
-
     let background: Color
-    
     let allowScrollUnderTabBar: Bool
 
     func body(content: Content) -> some View {
@@ -32,12 +22,7 @@ struct TabScreenChrome: ViewModifier {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .ignoresSafeArea(edges: .all)
             }
-            
-            
-            .safeAreaInset(edge: .bottom) {
-                Color.clear
-                    .frame(height: router.reservesTabBarSpace ? TabScreenMetrics.contentBottomInset : 0)
-            }
+            .tabBarSafeAreaInset()
             .ignoresSafeArea(allowScrollUnderTabBar ? .container : [], edges: allowScrollUnderTabBar ? [.bottom] : [])
             .environment(\.colorScheme, .dark)
             .toolbarBackground(background, for: .navigationBar)

@@ -5,7 +5,10 @@
 //  Created by Yaroslav Holinskiy on 16/04/2026.
 //
 
-import Foundation
+import CustomTabKit
+
+/// The router type used across the app.
+typealias AppRouter = TabRouter<ScreenRoute>
 
 /// A screen in a tab's navigation stack, described as data rather than a `View`.
 ///
@@ -13,7 +16,7 @@ import Foundation
 /// belongs to and the compiler checks both the destination and its parameters.
 /// Adding a screen means adding a case; `RouteViewFactory` then fails to compile
 /// until the new case is mapped to a view.
-nonisolated enum ScreenRoute: Hashable, Sendable {
+nonisolated enum ScreenRoute: TabRoute {
     case main(MainRoute)
     case lobby(LobbyRoute)
     case menu(MenuRoute)
@@ -31,9 +34,14 @@ nonisolated enum ScreenRoute: Hashable, Sendable {
         }
     }
 
-    /// Whether this route is the root screen of its tab.
-    var isRoot: Bool {
-        self == tab.rootRoute
+    static func root(of tab: TabIdentifier) -> ScreenRoute {
+        switch tab {
+        case .main: .main(.root)
+        case .lobby: .lobby(.root)
+        case .menu: .menu(.root)
+        case .bonuses: .bonuses(.root)
+        case .profile: .profile(.root)
+        }
     }
 }
 
@@ -59,17 +67,4 @@ nonisolated enum BonusesRoute: Hashable, Sendable {
 nonisolated enum ProfileRoute: Hashable, Sendable {
     case root
     case details
-}
-
-nonisolated extension TabIdentifier {
-    /// The screen every stack of this tab starts with.
-    var rootRoute: ScreenRoute {
-        switch self {
-        case .main: .main(.root)
-        case .lobby: .lobby(.root)
-        case .menu: .menu(.root)
-        case .bonuses: .bonuses(.root)
-        case .profile: .profile(.root)
-        }
-    }
 }

@@ -5,10 +5,11 @@
 //  Created by Yaroslav Holinskiy on 16/04/2026.
 //
 
+import CustomTabKit
 import SwiftUI
 
 struct MainDetailsView: View {
-    @Environment(TabRouter.self) private var router
+    @Environment(AppRouter.self) private var router
 
     let itemID: Int
 

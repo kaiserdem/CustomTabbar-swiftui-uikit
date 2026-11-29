@@ -7,7 +7,7 @@
 
 import Foundation
 
-nonisolated enum TabIdentifier: Int, CaseIterable, Hashable {
+nonisolated enum TabIdentifier: CaseIterable, Hashable, Sendable {
     case main
     case lobby
     case menu
